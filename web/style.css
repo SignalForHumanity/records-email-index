@@ -1,0 +1,31 @@
+:root { --fg: #1b1b1b; --muted: #555; --line: #ccc; --accent: #0b5cad; --bg: #fff; --soft: #f3f6fa; }
+* { box-sizing: border-box; }
+body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); margin: 0; }
+header, main { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+h1 { margin: 1.2rem 0 0.4rem; }
+.privacy { background: var(--soft); border-left: 4px solid var(--accent); padding: 0.5rem 0.8rem; }
+.drop { display: block; border: 2px dashed var(--accent); border-radius: 8px; padding: 1.5rem; text-align: center; cursor: pointer; background: var(--soft); }
+.drop.over { background: #dfeaf7; }
+.drop input { display: block; margin: 0 auto 0.6rem; max-width: 100%; }
+.drop span { display: block; font-weight: 600; font-size: 1.1rem; }
+.drop small { display: block; color: var(--muted); margin-top: 0.4rem; }
+#status { min-height: 1.5em; font-weight: 600; }
+.warn { background: #fff4d6; border-left: 4px solid #c98a00; padding: 0.4rem 0.8rem; margin: 0.4rem 0; }
+button { font: inherit; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+.cols table { width: 100%; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; }
+.controls input[type=search] { font: inherit; padding: 0.3rem; min-width: 14rem; }
+.hint { color: var(--muted); font-size: 0.9rem; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 0.9rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+#index th { padding: 0; white-space: nowrap; background: var(--soft); position: sticky; top: 0; }
+#index td:nth-child(2) { white-space: nowrap; }
+#index td:nth-child(4) { max-width: 18rem; }
+tr.quoted td { color: var(--muted); }
+#index th button { font: inherit; font-weight: 700; color: var(--fg); background: none; border: 0; border-radius: 0; padding: 0.3rem 0.5rem; width: 100%; text-align: left; }
+#index th button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+tr.dupe td { font-style: italic; }
+#summary p { margin: 0.2rem 0; }
+@media print { #pick, .controls, button, #help { display: none; } }

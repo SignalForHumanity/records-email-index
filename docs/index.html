@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Records email index: list every email in a public-records PDF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Records email index</h1>
+  <p>Got a public-records response that is one long PDF of printed emails? Choose it here to get
+  a list of every email in it, with date, sender, recipients, subject and page number, sorted
+  and ready for a spreadsheet.</p>
+  <p class="privacy"><strong>Your files stay on this device.</strong> They are read by this page
+  in your browser and are never uploaded anywhere. The page works offline once loaded.</p>
+</header>
+
+<main>
+  <section id="pick">
+    <label class="drop" id="drop">
+      <input type="file" id="files" accept=".pdf,.txt,application/pdf,text/plain" multiple>
+      <span>Choose PDF files (or drop them here)</span>
+      <small>Text PDFs as agencies send them. Scanned pages need OCR first (see below).
+      Plain .txt files work too; a form-feed character separates pages.</small>
+    </label>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="results" hidden>
+    <h2>Summary</h2>
+    <div id="summary"></div>
+    <div id="warnings"></div>
+    <p><button id="download" type="button">Download CSV for a spreadsheet</button></p>
+
+    <div class="cols">
+      <div>
+        <h3>Who wrote the most</h3>
+        <table id="senders"><thead><tr><th>Sender</th><th>Emails</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div>
+        <h3>Emails per month</h3>
+        <table id="months"><thead><tr><th>Month</th><th>Emails</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+
+    <h2>All emails</h2>
+    <div class="controls">
+      <label>Search <input type="search" id="filter" placeholder="name, address, subject"></label>
+      <label><input type="checkbox" id="showQuoted" checked> Include earlier emails quoted inside replies</label>
+      <label><input type="checkbox" id="showDupes"> Include repeats</label>
+    </div>
+    <p class="hint">Click a column heading to sort. "Page" is the PDF page where the header
+    starts, followed by the last page of that printed email when it runs on (for example
+    "4-6"); "Stamp" is the Bates number printed at the foot of the header's page, if any.</p>
+    <div class="tablewrap">
+      <table id="index">
+        <thead><tr>
+          <th data-col="0"><button type="button">#</button></th><th data-col="7"><button type="button">Date</button></th><th data-col="9"><button type="button">From</button></th>
+          <th data-col="10"><button type="button">To</button></th><th data-col="12"><button type="button">Subject</button></th><th data-col="1"><button type="button">Kind</button></th>
+          <th data-col="4"><button type="button">Page</button></th><th data-col="6"><button type="button">Stamp</button></th><th data-col="3"><button type="button">File</button></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="help">
+    <h2>How it works and its limits</h2>
+    <ul>
+      <li>It looks for email headers as Outlook, Gmail and most mail programs print them:
+      <em>From / Sent / To / Cc / Subject</em> blocks, Gmail's "Name &lt;address&gt; date at time"
+      lines, forwarded messages and "On &hellip; wrote:" lines.</li>
+      <li><strong>email</strong> rows start at the top of a page (or are messages in a printed
+      Gmail thread). <strong>quoted</strong> rows are earlier emails copied inside a reply or
+      forward; often that is the only copy you get.</li>
+      <li>An email that shows up again with the same sender and the same minute is marked as a
+      repeat, so the counts are not inflated by long reply chains.</li>
+      <li>It reads text, not pictures. If a page was scanned or its redactions flattened into an
+      image, run OCR first (for example the free OCRmyPDF, "Recognize Text" in Adobe Acrobat, or
+      "Scan Documents" in Microsoft OneNote), then choose the new file.</li>
+      <li>OCR mistakes and unusual layouts can put a value in the wrong column or miss a header.
+      Always check the page before you quote a record. The page numbers are there for that.</li>
+    </ul>
+    <p>Open source: <a href="https://github.com/SignalForHumanity/records-email-index">source code and documentation</a>.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[package]
+name = "records-email-index"
+version = "0.1.0"
+edition = "2024"
+description = "Index the printed emails in a public-records PDF: date, sender, recipients, subject and page for each"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/SignalForHumanity/records-email-index"
+
+[dependencies]
+pdf-extract = "0.12.1"
+wasm-bindgen = "=0.2.130"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
